@@ -1,0 +1,7 @@
+[package]
+name = "tr7n7t7_site"
+version = "0.1.0"
+edition = "2021"
+description = "Pure-Rust static site generator, verifier, and preview server for tr7n7t7.com featuring Kuroshio Office and Kuroshio OS"
+
+[dependencies]

@@ -1,0 +1,29 @@
+{
+  "recorded_at_utc": "2026-11-22T19:22:00-06:00",
+  "zone": {
+    "id": "5a7aaccc06c081e0497678dbea69f03d",
+    "name": "tr7n7t7.com",
+    "account_id": "8978387b811550c772e112557529f09a"
+  },
+  "pre_cutover_records": [
+    {
+      "id": "31ed689509dbaa48831bd25061d072e4",
+      "type": "CNAME",
+      "name": "tr7n7t7.com",
+      "content": "7d0eeb6c-038b-49a2-8091-0da93e3677bc.cfargotunnel.com",
+      "proxied": true,
+      "ttl": 1
+    },
+    {
+      "id": "196180c3dfe42931c7efc7e19a3d100d",
+      "type": "CNAME",
+      "name": "www.tr7n7t7.com",
+      "content": "7d0eeb6c-038b-49a2-8091-0da93e3677bc.cfargotunnel.com",
+      "proxied": true,
+      "ttl": 1
+    }
+  ],
+  "target_pages_project": "tr7n7t7-portal",
+  "target_pages_origin": "tr7n7t7-portal.pages.dev",
+  "preserved_auth_cname": "auth.tr7n7t7.com -> 7d0eeb6c-038b-49a2-8091-0da93e3677bc.cfargotunnel.com"
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify your Kuroshio account</title>
+  <style>
+    :root{color-scheme:dark;font:16px system-ui,sans-serif;background:#0b1015;color:#e2f4fb}
+    body{margin:0;padding:2rem 1rem}main{max-width:38rem;margin:0 auto}
+    h1{font-size:2rem}p{line-height:1.55;color:#b8d1d7}
+    .panel{background:#0e171b;border:1px solid #31515a;border-radius:1rem;padding:1.25rem;margin-top:1rem}
+    #status{min-height:1.5rem}button{font:inherit;padding:.6rem 1rem;cursor:pointer}
+    ul{padding-left:1.25rem}li{margin:.45rem 0}code{overflow-wrap:anywhere}
+  </style>
+  <script src="https://accounts.google.com/gsi/client" defer></script>
+  <script src="/verify.js" defer></script>
+</head>
+<body data-client-id="615673989451-f294t6230ml283pmcrd4uqcgmbd8m9jp.apps.googleusercontent.com">
+  <main>
+    <a href="https://tr7n7t7.com/">← Kuroshio home</a>
+    <h1>Verify your account</h1>
+    <p>Sign in with Google to verify your Atlantis account and view nodes already registered to it. Claiming a new node requires a separate approval from that node.</p>
+    <div class="panel">
+      <div id="google-button" aria-label="Sign in with Google"></div>
+      <p id="status" role="status" aria-live="polite">Ready to sign in.</p>
+      <button id="sign-out" type="button" hidden>Sign out</button>
+    </div>
+    <section id="account" class="panel" hidden>
+      <h2>Verified account</h2>
+      <p>Atlantis ID: <code id="principal"></code></p>
+      <h3>Registered nodes</h3>
+      <ul id="nodes"></ul>
+    </section>
+  </main>
+</body>
+</html>

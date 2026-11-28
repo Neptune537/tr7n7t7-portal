@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kuroshio Office App • Samsung Mobile/Tablet Butler & Herdr Console</title>
+  <meta name="description" content="Install Kuroshio Office on Samsung Galaxy phones and tablets as a touch-friendly Gigpet Butler, 3D Gaussian Splat Sensor Anchor, and Herdr 3D command console.">
+  <meta name="theme-color" content="#0b1015">
+  <link rel="canonical" href="https://tr7n7t7.com/kuroshio-office">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <input type="checkbox" id="hc-toggle" class="hc-input" aria-label="Switch between Fortress and High Contrast theme">
+  <div class="page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="/">
+          <svg class="brand-mark" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="8" fill="#0e171b" stroke="#5beaf2" stroke-width="2"/>
+            <path d="M9 18c4.5-6.5 13.5-6.5 18 0-4.5 6.5-13.5 6.5-18 0z" fill="none" stroke="#5beaf2" stroke-width="2"/>
+            <circle cx="18" cy="18" r="3.4" fill="#ff82dc"/>
+          </svg>
+          <span>
+            <strong class="brand-name">tr7n7t7</strong>
+            <small class="brand-sub">Kuroshio Gyre</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a class="nav-link" href="/">Overview</a>
+          <a class="nav-link is-active" href="/kuroshio-office">Kuroshio Office</a>
+          <a class="nav-link" href="/kuroshio-os">Kuroshio OS</a>
+          <a class="nav-link" href="/#architecture">Architecture</a>
+          <a class="nav-link" href="/#install">Install</a>
+          <a class="nav-link" href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">Alpha Discord</a>
+        </nav>
+        <div class="topbar-actions">
+          <label for="hc-toggle" class="hc-label" title="Toggle Fortress High Contrast palette">High Contrast</label>
+          <a class="pill-link" href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">Alpha Discord</a>
+          <a class="pill-link" href="/verify-node">Verify account</a>
+          <a class="pill-link" href="https://play.tr7n7t7.com" target="_blank" rel="noopener noreferrer">Play</a>
+          <a class="pill-link" href="https://lite.tr7n7t7.com" target="_blank" rel="noopener noreferrer">Lite HUD</a>
+          <a class="pill-link pill-pink" href="https://radio.tr7n7t7.com/live.mp3" target="_blank" rel="noopener noreferrer">Siren Radio</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      
+      <section class="hero hero-subpage">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Mobile Embodiment &middot; Sensor Anchor &middot; 3D Herdr Command</p>
+            <h1>Kuroshio Office App</h1>
+            <p class="lead">Run <strong>Kuroshio Office</strong> on your Samsung Galaxy phone or tablet (and in Samsung DeX) as a mobile <strong>Gigpet Butler, 3D Gaussian Splat Sensor Anchor, and Team 7 Boardroom controller</strong> paired directly to your Screen Pi.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="https://lite.tr7n7t7.com/" target="_blank" rel="noopener noreferrer">Launch Touch Office HUD</a>
+              <a class="btn btn-secondary" href="https://play.tr7n7t7.com/" target="_blank" rel="noopener noreferrer">Open 3D Fortress &amp; WebXR</a>
+              <a class="btn btn-ghost" href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">Alpha Discord</a>
+            </div>
+          </div>
+          <aside class="card">
+            <h2>Samsung + Screen Pi Field Role</h2>
+            <dl class="spec-kv">
+              <div><dt>Gigpet Butler</dt><dd>R2-D2 diagnostics &amp; C-3PO protocol assistant on phone/tablet</dd></div>
+              <div><dt>3D Splat Anchor</dt><dd>Camera-relative Gaussian Splats pinned to <code>f64</code> WGS84 ECEF</dd></div>
+              <div><dt>Private Vault Sync</dt><dd>ChaCha20-Poly1305 sync to Home Node (<code>:8081</code>) via <code>LocationDisclosurePolicy</code></dd></div>
+              <div><dt>Form Factors</dt><dd>CompactPortrait phone, StandardTablet touch, Samsung DeX widescreen</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="how-office-works">
+        <div class="container">
+          <div class="section-head">
+            <span class="badge badge-pink">HARDWARE EMBODIMENT &amp; EDGE NODE PAIRING</span>
+            <h2>How Kuroshio Office works on Samsung phones &amp; tablets</h2>
+          </div>
+          <div class="grid-2">
+            <article class="card">
+              <h3>1. Mobile Gigpet Butler &amp; Sensor Anchor</h3>
+              <p>Your Samsung device acts as a roving field sensor and companion butler. It captures camera feeds, IMU orientation, and multi-view storefront/terrain scans, synthesizing Rapier3D convex-hull colliders and camera-relative 3D Gaussian Splats.</p>
+            </article>
+            <article class="card">
+              <h3>2. 64-Bit WGS84 ECEF Geodetic Grounding</h3>
+              <p>Every scan, note, and waypoint is anchored directly to planet Earth in Nautilus using 64-bit <code>Wgs84GeoCoord</code> and <code>ECEF (f64)</code> coordinates via a zero-drift <code>LocalTangentFrame</code>&mdash;never trapped in a disconnected virtual silo.</p>
+            </article>
+            <article class="card">
+              <h3>3. Private Vault Sync &amp; Network Fog</h3>
+              <p>Raw high-precision GPS coordinates and private sensor streams sync exclusively into your Screen Pi Home Node’s encrypted vault (<code>:8081</code>). External peers only receive obfuscated sector geohashes or ZK-Geo proofs permitted by your <code>LocationDisclosurePolicy</code>.</p>
+            </article>
+            <article class="card">
+              <h3>4. Touch-Friendly 6-Tab Matrix &amp; DeX Continuity</h3>
+              <p>Scales automatically across touch screens (Radio, Guild Marketplace, 3D Storefront, Vehicle/Field Telemetry, Pearl DID Identity, and Nautilus Map), or expands into a full multi-window desktop over USB-C/HDMI with Samsung DeX and <code>kuroshio-continuityd</code>.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="office-install">
+        <div class="container">
+          <div class="section-head">
+            <span class="badge badge-cyan">SAMSUNG INSTALL &amp; FIELD PAIRING</span>
+            <h2>Install Kuroshio Office before heading into the field</h2>
+          </div>
+          <div class="grid-3">
+            <article class="card">
+              <h3>Option A &middot; Instant Touch PWA (Recommended)</h3>
+              <ol class="feature-list">
+                <li>Enable Wi-Fi Hotspot on your Samsung phone/tablet and connect your Screen Pi to that hotspot.</li>
+                <li>Open <strong>Samsung Internet</strong> or <strong>Chrome</strong> to <a href="https://lite.tr7n7t7.com" target="_blank" rel="noopener noreferrer">lite.tr7n7t7.com</a> and <a href="https://play.tr7n7t7.com" target="_blank" rel="noopener noreferrer">play.tr7n7t7.com</a>.</li>
+                <li>Tap <strong>Add page to &rarr; Home screen</strong>. Local OPFS caches WASM &amp; <code>NAUTMESH1</code> tiles for spotty signal zones.</li>
+              </ol>
+            </article>
+            <article class="card">
+              <h3>Option B &middot; Samsung DeX + Continuity Mesh</h3>
+              <ol class="feature-list">
+                <li>Connect your Galaxy phone or Tab to a portable touch monitor via USB-C for Samsung DeX.</li>
+                <li>Pair over mDNS LAN discovery (<code>kuroshio-continuityd</code>) using X25519 + ChaCha20-Poly1305 mutual authentication.</li>
+                <li>Drag files and splat captures directly into the Screen Pi vault.</li>
+              </ol>
+            </article>
+            <article class="card">
+              <h3>Option C &middot; Native Android ARM64 Build</h3>
+              <p>For low-level NDK sensor &amp; OpenXR access on ARM64 Galaxy devices:</p>
+              <p><code>rustup target add aarch64-linux-android &amp;&amp; cargo ndk -t arm64-v8a build --release -p lemuria_engine</code></p>
+              <p class="muted">Join <a href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">#beta-testflight on Alpha Discord</a> for signed APK test builds.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <strong class="brand-name">tr7n7t7 &middot; Kuroshio Gyre</strong>
+          <p class="muted">Pure-Rust &amp; Goose sovereign planetary operating system, Kuroshio Office mobile/tablet companion, and HeavenlyBound 3D digital twin.</p>
+          <p><a class="btn btn-secondary" href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">Join Alpha Discord</a></p>
+        </div>
+        <div class="footer-col">
+          <h3>Flagship Products</h3>
+          <ul>
+            <li><a href="/kuroshio-office">Kuroshio Office App (Samsung Mobile/Tablet &amp; Herdr 3D)</a></li>
+            <li><a href="/kuroshio-os">Kuroshio OS (Edge-RPi, Touch Shell &amp; Continuity Layer)</a></li>
+            <li><a href="/#architecture">Nautilus Disk Partition &amp; Live 1:1 Weather Clouds</a></li>
+            <li><a href="/#install">Field Install &amp; OTA Auto-Update Guide</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Network &amp; Community</h3>
+          <ul>
+            <li><a href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">discord.gg/49neTkhnA2 &middot; tr7n7t7 Alpha Discord</a></li>
+            <li><a href="https://play.tr7n7t7.com" target="_blank" rel="noopener noreferrer">play.tr7n7t7.com &middot; HeavenlyBound 3D &amp; WebXR</a></li>
+            <li><a href="https://lite.tr7n7t7.com" target="_blank" rel="noopener noreferrer">lite.tr7n7t7.com &middot; Touch-Friendly Lite HUD</a></li>
+            <li><a href="https://radio.tr7n7t7.com/live.mp3" target="_blank" rel="noopener noreferrer">radio.tr7n7t7.com &middot; Siren 24/7 Radio</a></li>
+            <li><a href="https://github.com/Neptune537" target="_blank" rel="noopener noreferrer">github.com/Neptune537 &middot; Source Repos</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

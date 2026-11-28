@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tr7n7t7.com/

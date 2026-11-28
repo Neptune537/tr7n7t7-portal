@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kuroshio OS • Touch Edge-RPi, Offline Nautilus Partition & Auto-OTA</title>
+  <meta name="description" content="Run Kuroshio OS on a touch-screen Raspberry Pi with an offline Nautilus Earth partition, live 1:1 weather cloud streaming, Continuity Layer pairing, and automatic signed OTA updates.">
+  <meta name="theme-color" content="#0b1015">
+  <link rel="canonical" href="https://tr7n7t7.com/kuroshio-os">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <input type="checkbox" id="hc-toggle" class="hc-input" aria-label="Switch between Fortress and High Contrast theme">
+  <div class="page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="/">
+          <svg class="brand-mark" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="8" fill="#0e171b" stroke="#5beaf2" stroke-width="2"/>
+            <path d="M9 18c4.5-6.5 13.5-6.5 18 0-4.5 6.5-13.5 6.5-18 0z" fill="none" stroke="#5beaf2" stroke-width="2"/>
+            <circle cx="18" cy="18" r="3.4" fill="#ff82dc"/>
+          </svg>
+          <span>
+            <strong class="brand-name">tr7n7t7</strong>
+            <small class="brand-sub">Kuroshio Gyre</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a class="nav-link" href="/">Overview</a>
+          <a class="nav-link" href="/kuroshio-office">Kuroshio Office</a>
+          <a class="nav-link is-active" href="/kuroshio-os">Kuroshio OS</a>
+          <a class="nav-link" href="/#architecture">Architecture</a>
+          <a class="nav-link" href="/#install">Install</a>
+          <a class="nav-link" href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">Alpha Discord</a>
+        </nav>
+        <div class="topbar-actions">
+          <label for="hc-toggle" class="hc-label" title="Toggle Fortress High Contrast palette">High Contrast</label>
+          <a class="pill-link" href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">Alpha Discord</a>
+          <a class="pill-link" href="/verify-node">Verify account</a>
+          <a class="pill-link" href="https://play.tr7n7t7.com" target="_blank" rel="noopener noreferrer">Play</a>
+          <a class="pill-link" href="https://lite.tr7n7t7.com" target="_blank" rel="noopener noreferrer">Lite HUD</a>
+          <a class="pill-link pill-pink" href="https://radio.tr7n7t7.com/live.mp3" target="_blank" rel="noopener noreferrer">Siren Radio</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      
+      <section class="hero hero-subpage">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Edge-RPi Appliance &middot; Offline Nautilus Partition &middot; Auto-OTA</p>
+            <h1>Kuroshio OS</h1>
+            <p class="lead">Pure-Rust &amp; Goose operating system and Continuity Layer built for untethered field deployment on a touch-screen Raspberry Pi&mdash;no workstation or RF Pi required.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#pi-install">Screen Pi Install Guide</a>
+              <a class="btn btn-secondary" href="#globe-partition">Nautilus Partition Sizing</a>
+              <a class="btn btn-ghost" href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">Join Alpha Discord</a>
+            </div>
+          </div>
+          <aside class="card">
+            <h2>Screen Pi Standalone Spec</h2>
+            <dl class="spec-kv">
+              <div><dt>Runtime</dt><dd>100% Pure Rust + Goose micro-daemons (<code>aarch64</code>)</dd></div>
+              <div><dt>Touch UI</dt><dd>Wayland <code>labwc</code> + multi-touch kiosk + <code>squeekboard</code> OSK</dd></div>
+              <div><dt>Continuity Layer</dt><dd>mDNS + X25519/ChaCha20-Poly1305 P2P hydration</dd></div>
+              <div><dt>Auto-Updates</dt><dd>15-min systemd OTA timer with SHA-256 attestation</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="globe-partition">
+        <div class="container">
+          <div class="section-head">
+            <span class="badge badge-cyan">OFFLINE NAUTILUS GLOBE PARTITION + LIVE 1:1 WEATHER</span>
+            <h2>Store planet Earth locally; stream only live 1:1 clouds</h2>
+            <p class="muted">By mounting a dedicated read-mostly <code>nautilus_globe</code> partition (or directory cache on your existing 238 GB SD card, which currently has <strong>178 GB free</strong>), the Pi never wastes cellular data re-downloading static terrain.</p>
+          </div>
+          <div class="grid-2">
+            <article class="card">
+              <h3>What lives on the local disk partition</h3>
+              <ul class="feature-list">
+                <li><strong><code>NAUTDEM1</code> Elevation Grids:</strong> Checksummed FNV-1a-64 binary heightmaps driving ground elevation and local 500 m Rapier3D physics colliders.</li>
+                <li><strong><code>NAUTMESH1</code> &amp; <code>.nautpak</code> Bundles:</strong> Pre-baked micro-polygon meshlets (&le;64 verts) and ChaCha20-Poly1305 encrypted 3D Gaussian Splat venues.</li>
+                <li><strong>Base Planetary Albedo/Night/Specular Maps:</strong> Day, city-lights, bathymetry, and regional USGS/Copernicus orthoimagery.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>What renders dynamically from the live stream</h3>
+              <ul class="feature-list">
+                <li><strong>1:1 Real-Time Weather Clouds:</strong> Compact synoptic cloud-cover, wind-vector, and precipitation tiles (~50&ndash;250 KB/min) drive GPU volumetric cloud shaders in real time above the cached terrain.</li>
+                <li><strong>Live Telemetry &amp; Siren 432 Hz Audio:</strong> Sonar/ADS-B/AIS tracks, player/agent ECEF poses, and Seven Daughters radio frames.</li>
+                <li><strong>Graceful Offline Hold:</strong> If hotspot signal drops completely, the last weather frame holds steady while full globe flight and local physics continue uninterrupted.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="card" style="margin-top: 1.35rem;">
+            <h3>Recommended Partition Sizes</h3>
+            <ul class="feature-list">
+              <li><strong>8 GB Partition (Minimal Field Pack):</strong> Macro Earth globe + global coarse DEM (LOD 0&ndash;6) + full 64 km Atlantis high-detail sector + Fortress <code>.nautpak</code>.</li>
+              <li><strong>32 GB &ndash; 64 GB Partition (Recommended Field Test Size):</strong> Global 90 m DEM (LOD 0&ndash;9) + multi-state 30 m DEM &amp; cached 3D city corridors + room for thousands of field-captured Gaussian Splats.</li>
+              <li><strong>128 GB Partition (Fits right now on your Screen Pi’s 178 GB free space):</strong> Near-complete continental/global Copernicus GLO-30 30 m terrain + deep L1 <code>world_browser</code> render cache, leaving ~50 GB headroom for OS updates and vault snapshots.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="pi-install">
+        <div class="container">
+          <div class="section-head">
+            <span class="badge badge-pink">SCREEN PI INSTALL, TOUCH MODE &amp; AUTO-UPDATE</span>
+            <h2>Preparing Screen Pi for an untethered field test</h2>
+          </div>
+          <div class="grid-2">
+            <article class="card">
+              <h3>1. Install or Verify Sealed ARM64 Node</h3>
+              <p>On your Screen Pi (<code>aarch64</code> Debian Trixie), verify and activate the staged pure-Rust services:</p>
+              <p><code>bash ~/kuroshio_sealed_node/install_club_in_a_box.sh</code></p>
+              <p class="muted">Starts <code>home_node</code> (<code>:8081</code>), <code>auth_api</code> (<code>:8088</code>), <code>siren_radio_broadcaster</code> (<code>:8082</code>), <code>kuroshio-sysmon</code>, and <code>cloudflared</code> ingress.</p>
+            </article>
+            <article class="card">
+              <h3>2. Create / Bind the Nautilus Globe Cache</h3>
+              <p>Allocate a dedicated partition (e.g. <code>/dev/mmcblk0p3</code> or USB NVMe) labeled <code>NAUTILUS</code>, or bind a 64&ndash;128 GB directory on rootfs:</p>
+              <p><code>mkdir -p ~/nautilus_globe/dem ~/nautilus_globe/mesh ~/nautilus_globe/weather</code></p>
+              <p class="muted">Point <code>KUROSHIO_GLOBE_CACHE_DIR=~/nautilus_globe</code> so <code>home_node</code> and <code>kuroshio_world_browser</code> serve all terrain locally and fetch only live weather deltas.</p>
+            </article>
+            <article class="card">
+              <h3>3. Touch-Friendly Kiosk &amp; On-Screen Keyboard</h3>
+              <p>Screen Pi runs Wayland <code>labwc</code> with hardware capacitive touch (<code>ft5x06</code>) and <code>squeekboard</code>:</p>
+              <ul class="feature-list">
+                <li>Chromium launches with <code>--touch-events=enabled --enable-features=TouchpadOverscrollHistoryNavigation --kiosk</code>.</li>
+                <li>Large 48 px+ touch buttons on the desktop launcher switch between <strong>Kuroshio Office</strong>, <strong>Lite HUD</strong>, and <strong>Siren Radio</strong> without needing a physical keyboard or mouse.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>4. Automatic Field Updates (Pull-Based OTA)</h3>
+              <p>Because the workstation stays home, Screen Pi runs <code>kuroshio-field-ota.timer</code> on boot and every 15 minutes:</p>
+              <ul class="feature-list">
+                <li>Polls Cloudflare Pages / R2 &amp; GitHub releases over your Samsung phone hotspot.</li>
+                <li>Verifies <code>SHA256SUMS</code> before swapping updated WASM/HUD assets or ARM64 binaries, automatically rolling back on checksum mismatch.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <strong class="brand-name">tr7n7t7 &middot; Kuroshio Gyre</strong>
+          <p class="muted">Pure-Rust &amp; Goose sovereign planetary operating system, Kuroshio Office mobile/tablet companion, and HeavenlyBound 3D digital twin.</p>
+          <p><a class="btn btn-secondary" href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">Join Alpha Discord</a></p>
+        </div>
+        <div class="footer-col">
+          <h3>Flagship Products</h3>
+          <ul>
+            <li><a href="/kuroshio-office">Kuroshio Office App (Samsung Mobile/Tablet &amp; Herdr 3D)</a></li>
+            <li><a href="/kuroshio-os">Kuroshio OS (Edge-RPi, Touch Shell &amp; Continuity Layer)</a></li>
+            <li><a href="/#architecture">Nautilus Disk Partition &amp; Live 1:1 Weather Clouds</a></li>
+            <li><a href="/#install">Field Install &amp; OTA Auto-Update Guide</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Network &amp; Community</h3>
+          <ul>
+            <li><a href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">discord.gg/49neTkhnA2 &middot; tr7n7t7 Alpha Discord</a></li>
+            <li><a href="https://play.tr7n7t7.com" target="_blank" rel="noopener noreferrer">play.tr7n7t7.com &middot; HeavenlyBound 3D &amp; WebXR</a></li>
+            <li><a href="https://lite.tr7n7t7.com" target="_blank" rel="noopener noreferrer">lite.tr7n7t7.com &middot; Touch-Friendly Lite HUD</a></li>
+            <li><a href="https://radio.tr7n7t7.com/live.mp3" target="_blank" rel="noopener noreferrer">radio.tr7n7t7.com &middot; Siren 24/7 Radio</a></li>
+            <li><a href="https://github.com/Neptune537" target="_blank" rel="noopener noreferrer">github.com/Neptune537 &middot; Source Repos</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
