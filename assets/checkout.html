@@ -20,7 +20,7 @@
       align-items: center;
     }
     main {
-      max-width: 44rem;
+      max-width: 46rem;
       width: 100%;
     }
     a.back-link {
@@ -154,6 +154,31 @@
         grid-template-columns: 1fr;
       }
     }
+    .qr-box {
+      margin-top: 1.25rem;
+      padding: 1.25rem;
+      background: #050b14;
+      border: 1px dashed #31515a;
+      border-radius: 0.75rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+    }
+    .qr-box img {
+      width: 140px;
+      height: 140px;
+      border-radius: 8px;
+      border: 2px solid #5beaf2;
+      background: #fff;
+    }
+    .qr-desc {
+      font-size: 0.9rem;
+      color: #b8d1d7;
+      line-height: 1.45;
+    }
+    .qr-desc strong {
+      color: #5beaf2;
+    }
     footer {
       margin-top: 3rem;
       text-align: center;
@@ -166,9 +191,9 @@
   <main>
     <a class="back-link" href="/">← Return to Kuroshio Home</a>
     <h1>Checkout &amp; Storefront</h1>
-    <p class="subtitle">Access official Atlantis Club Founding Guild memberships, physical edge kits, and in-game 3D assets settled via Stripe or Solana on-chain Coral Escrow.</p>
+    <p class="subtitle">Official Atlantis Club Founding Guild memberships, physical edge kits, and in-game 3D assets settled via Stripe, Apple Pay, or Solana Coral Escrow.</p>
 
-    <!-- IN-GAME STOREFRONT SPOTLIGHT -->
+    <!-- IMMERSIVE 3D CHECKOUT SPOTLIGHT -->
     <section class="panel panel-highlight">
       <span class="badge">IMMERSIVE 3D CHECKOUT</span>
       <h2>HeavenlyBound In-Game Storefront</h2>
@@ -185,9 +210,16 @@
       <section class="panel">
         <span class="badge badge-stripe">CREDIT / DEBIT / APPLE PAY</span>
         <h2>Stripe Payment Gateway</h2>
-        <p>Order physical turnkey appliances (Screen Pi, SenseCAP RF nodes) or sovereign club licenses directly with traditional payment methods.</p>
+        <p>Order physical turnkey edge nodes or club memberships. Point your phone camera at the QR code below for instant 1-tap checkout via Apple Pay or Google Pay.</p>
+        <div class="qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fplay.tr7n7t7.com%2F%23stripe" alt="Scan QR to Pay with Stripe" />
+          <div class="qr-desc">
+            <strong>Scan to Pay (Stripe)</strong><br>
+            Supports Apple Pay, Google Pay, and all major credit cards.
+          </div>
+        </div>
         <div class="btn-group">
-          <a class="btn btn-stripe" href="https://play.tr7n7t7.com/#stripe" target="_blank" rel="noopener noreferrer">Pay with Stripe →</a>
+          <a class="btn btn-stripe" href="https://play.tr7n7t7.com/#stripe" target="_blank" rel="noopener noreferrer">Pay with Stripe Web →</a>
         </div>
       </section>
 
@@ -195,9 +227,16 @@
       <section class="panel">
         <span class="badge badge-solana">SOLANA PAY &middot; CYAN / USDC</span>
         <h2>Solana Coral Escrow</h2>
-        <p>Zero-fee, double-entry settlement using Token-2022 CYAN and USDC micro-channels anchored to the Atlantis Tide Ledger.</p>
+        <p>Direct peer-to-peer settlement using Solana Pay (Token-2022 CYAN &amp; USDC) anchored to the Atlantis Tide Ledger.</p>
+        <div class="qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fplay.tr7n7t7.com%2F%23solana" alt="Scan QR to Pay with Solana" />
+          <div class="qr-desc">
+            <strong>Scan to Pay (Solana Pay)</strong><br>
+            Scan with Phantom, Solflare, or any Solana wallet app.
+          </div>
+        </div>
         <div class="btn-group">
-          <a class="btn btn-solana" href="https://play.tr7n7t7.com/#solana" target="_blank" rel="noopener noreferrer">Pay with Solana →</a>
+          <a class="btn btn-solana" href="https://play.tr7n7t7.com/#solana" target="_blank" rel="noopener noreferrer">Pay with Solana Web →</a>
         </div>
       </section>
     </div>
