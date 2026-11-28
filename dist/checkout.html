@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout &amp; Storefront — Kuroshio Gyre &amp; Atlantis Club</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 16px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1015;
+      color: #e2f4fb;
+    }
+    body {
+      margin: 0;
+      padding: 2.5rem 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    main {
+      max-width: 44rem;
+      width: 100%;
+    }
+    a.back-link {
+      color: #5beaf2;
+      text-decoration: none;
+      font-size: 0.95rem;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+    a.back-link:hover {
+      text-decoration: underline;
+    }
+    h1 {
+      font-size: 2.25rem;
+      margin: 0 0 0.5rem 0;
+      background: linear-gradient(135deg, #ffffff, #5beaf2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p.subtitle {
+      line-height: 1.6;
+      color: #b8d1d7;
+      margin-top: 0;
+      margin-bottom: 2rem;
+    }
+    .panel {
+      background: #0e171b;
+      border: 1px solid #31515a;
+      border-radius: 1rem;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    .panel-highlight {
+      border-color: #5beaf2;
+      background: radial-gradient(circle at top right, rgba(91, 234, 242, 0.08), #0e171b 70%);
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+      background: rgba(91, 234, 242, 0.15);
+      color: #5beaf2;
+      border: 1px solid rgba(91, 234, 242, 0.4);
+    }
+    .badge-solana {
+      background: rgba(220, 31, 255, 0.15);
+      color: #e599f7;
+      border-color: rgba(220, 31, 255, 0.4);
+    }
+    .badge-stripe {
+      background: rgba(99, 91, 255, 0.15);
+      color: #a5b4fc;
+      border-color: rgba(99, 91, 255, 0.4);
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 0 0 0.5rem 0;
+      color: #ffffff;
+    }
+    p {
+      line-height: 1.55;
+      color: #b8d1d7;
+      margin: 0 0 1rem 0;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.6rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+    .btn-primary {
+      background: #5beaf2;
+      color: #0b1015;
+    }
+    .btn-primary:hover {
+      background: #9cf8ff;
+      transform: translateY(-1px);
+    }
+    .btn-stripe {
+      background: #635bff;
+      color: #ffffff;
+    }
+    .btn-stripe:hover {
+      background: #7a73ff;
+      transform: translateY(-1px);
+    }
+    .btn-solana {
+      background: linear-gradient(135deg, #9945FF, #14F195);
+      color: #0b1015;
+      font-weight: 700;
+    }
+    .btn-solana:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: #5beaf2;
+      border: 1px solid #31515a;
+    }
+    .btn-ghost:hover {
+      background: rgba(91, 234, 242, 0.1);
+      border-color: #5beaf2;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      color: #648791;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back-link" href="/">← Return to Kuroshio Home</a>
+    <h1>Checkout &amp; Storefront</h1>
+    <p class="subtitle">Access official Atlantis Club Founding Guild memberships, physical edge kits, and in-game 3D assets settled via Stripe or Solana on-chain Coral Escrow.</p>
+
+    <!-- IN-GAME STOREFRONT SPOTLIGHT -->
+    <section class="panel panel-highlight">
+      <span class="badge">IMMERSIVE 3D CHECKOUT</span>
+      <h2>HeavenlyBound In-Game Storefront</h2>
+      <p>Enter the 3D flagship world to inspect 3D Gaussian Splats, interactive CAD meshlets, and spatial assets with real-time camera-relative preview before purchasing.</p>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="https://play.tr7n7t7.com/#checkout" target="_blank" rel="noopener noreferrer">Launch 3D In-Game Checkout →</a>
+        <a class="btn btn-ghost" href="/verify-node">Verify Club Membership</a>
+      </div>
+    </section>
+
+    <!-- DUAL PAYMENT TIERS -->
+    <div class="grid">
+      <!-- STRIPE / FIAT GATEWAY -->
+      <section class="panel">
+        <span class="badge badge-stripe">CREDIT / DEBIT / APPLE PAY</span>
+        <h2>Stripe Payment Gateway</h2>
+        <p>Order physical turnkey appliances (Screen Pi, SenseCAP RF nodes) or sovereign club licenses directly with traditional payment methods.</p>
+        <div class="btn-group">
+          <a class="btn btn-stripe" href="https://play.tr7n7t7.com/#stripe" target="_blank" rel="noopener noreferrer">Pay with Stripe →</a>
+        </div>
+      </section>
+
+      <!-- SOLANA ON-CHAIN SETTLEMENT -->
+      <section class="panel">
+        <span class="badge badge-solana">SOLANA PAY &middot; CYAN / USDC</span>
+        <h2>Solana Coral Escrow</h2>
+        <p>Zero-fee, double-entry settlement using Token-2022 CYAN and USDC micro-channels anchored to the Atlantis Tide Ledger.</p>
+        <div class="btn-group">
+          <a class="btn btn-solana" href="https://play.tr7n7t7.com/#solana" target="_blank" rel="noopener noreferrer">Pay with Solana →</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- CLUB DOORPASS CLAIM -->
+    <section class="panel">
+      <h2>Looking for Club DoorPass &amp; Officer Vouchers?</h2>
+      <p>If you received an Ed25519 Founding Guild DoorPass certificate or want to verify an edge hardware node, sign in to your Atlantis session.</p>
+      <div class="btn-group">
+        <a class="btn btn-ghost" href="/verify-node">Claim Club Invite &amp; Node Pass →</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Kuroshio Gyre &middot; Atlantis Platform &middot; All checkouts secured by Price Guard</p>
+    </footer>
+  </main>
+</body>
+</html>

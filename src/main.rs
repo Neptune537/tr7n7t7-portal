@@ -13,6 +13,7 @@ const SITE_FILES: &[&str] = &[
     "kuroshio-os.html",
     "verify-node.html",
     "verify-node.js",
+    "checkout.html",
     "styles.css",
     "underwater-fortress.webp",
     "robots.txt",
@@ -114,6 +115,13 @@ fn generate_all_assets() -> Vec<GeneratedAsset> {
             ext_no_dot: "html",
             include_in_pages_assets: true,
             contents: Cow::Borrowed(include_bytes!("../assets/verify-node.html")),
+        },
+        GeneratedAsset {
+            rel_path: "checkout.html",
+            mime_type: "text/html; charset=utf-8",
+            ext_no_dot: "html",
+            include_in_pages_assets: true,
+            contents: Cow::Borrowed(include_bytes!("../assets/checkout.html")),
         },
         GeneratedAsset {
             rel_path: "verify-node.js",
@@ -437,12 +445,15 @@ fn render_layout(
           <a class="{}" href="/kuroshio-os">Kuroshio OS</a>
           <a class="nav-link" href="/#architecture">Architecture</a>
           <a class="nav-link" href="/#install">Install</a>
+          <a class="nav-link" href="/checkout">Checkout</a>
+          <a class="nav-link" href="/verify-node">Club Invite</a>
           <a class="nav-link" href="https://discord.gg/xEbHMdB3mD" target="_blank" rel="noopener noreferrer">Alpha Discord</a>
         </nav>
         <div class="topbar-actions">
           <label for="hc-toggle" class="hc-label" title="Toggle Fortress High Contrast palette">High Contrast</label>
+          <a class="pill-link pill-pink" href="/checkout">Checkout</a>
+          <a class="pill-link" href="/verify-node">Club Invite</a>
           <a class="pill-link" href="https://discord.gg/xEbHMdB3mD" target="_blank" rel="noopener noreferrer">Alpha Discord</a>
-          <a class="pill-link" href="/verify-node">Verify account</a>
           <a class="pill-link" href="https://play.tr7n7t7.com" target="_blank" rel="noopener noreferrer">Play</a>
           <a class="pill-link" href="https://lite.tr7n7t7.com" target="_blank" rel="noopener noreferrer">Lite HUD</a>
           <a class="pill-link pill-pink" href="https://radio.tr7n7t7.com/live.mp3" target="_blank" rel="noopener noreferrer">Siren Radio</a>
@@ -502,7 +513,8 @@ fn render_home_page() -> String {
             <p class="lead">Run <strong>Kuroshio Office</strong> on your Samsung phone or tablet as a Gigpet Butler &amp; 3D Splat Sensor Anchor, paired untethered in the field with a touch-friendly <strong>Kuroshio OS</strong> Raspberry Pi node and a local Nautilus globe partition.</p>
             <div class="hero-cta">
               <a class="btn btn-primary" href="/kuroshio-office">Kuroshio Office App</a>
-              <a class="btn btn-secondary" href="/kuroshio-os">Kuroshio OS &amp; Install</a>
+              <a class="btn btn-secondary" href="/checkout">Storefront &amp; Checkout</a>
+              <a class="btn btn-ghost" href="/verify-node">Club Invite</a>
               <a class="btn btn-ghost" href="https://discord.gg/xEbHMdB3mD" target="_blank" rel="noopener noreferrer">Join Alpha Discord</a>
             </div>
           </div>
