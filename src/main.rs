@@ -437,11 +437,11 @@ fn render_layout(
           <a class="{}" href="/kuroshio-os">Kuroshio OS</a>
           <a class="nav-link" href="/#architecture">Architecture</a>
           <a class="nav-link" href="/#install">Install</a>
-          <a class="nav-link" href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">Alpha Discord</a>
+          <a class="nav-link" href="https://discord.gg/xEbHMdB3mD" target="_blank" rel="noopener noreferrer">Alpha Discord</a>
         </nav>
         <div class="topbar-actions">
           <label for="hc-toggle" class="hc-label" title="Toggle Fortress High Contrast palette">High Contrast</label>
-          <a class="pill-link" href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">Alpha Discord</a>
+          <a class="pill-link" href="https://discord.gg/xEbHMdB3mD" target="_blank" rel="noopener noreferrer">Alpha Discord</a>
           <a class="pill-link" href="/verify-node">Verify account</a>
           <a class="pill-link" href="https://play.tr7n7t7.com" target="_blank" rel="noopener noreferrer">Play</a>
           <a class="pill-link" href="https://lite.tr7n7t7.com" target="_blank" rel="noopener noreferrer">Lite HUD</a>
@@ -459,7 +459,7 @@ fn render_layout(
         <div>
           <strong class="brand-name">tr7n7t7 &middot; Kuroshio Gyre</strong>
           <p class="muted">Pure-Rust &amp; Goose sovereign planetary operating system, Kuroshio Office mobile/tablet companion, and HeavenlyBound 3D digital twin.</p>
-          <p><a class="btn btn-secondary" href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">Join Alpha Discord</a></p>
+          <p><a class="btn btn-secondary" href="https://discord.gg/xEbHMdB3mD" target="_blank" rel="noopener noreferrer">Join Alpha Discord</a></p>
         </div>
         <div class="footer-col">
           <h3>Flagship Products</h3>
@@ -473,7 +473,7 @@ fn render_layout(
         <div class="footer-col">
           <h3>Network &amp; Community</h3>
           <ul>
-            <li><a href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">discord.gg/49neTkhnA2 &middot; tr7n7t7 Alpha Discord</a></li>
+            <li><a href="https://discord.gg/xEbHMdB3mD" target="_blank" rel="noopener noreferrer">discord.gg/49neTkhnA2 &middot; tr7n7t7 Alpha Discord</a></li>
             <li><a href="https://play.tr7n7t7.com" target="_blank" rel="noopener noreferrer">play.tr7n7t7.com &middot; HeavenlyBound 3D &amp; WebXR</a></li>
             <li><a href="https://lite.tr7n7t7.com" target="_blank" rel="noopener noreferrer">lite.tr7n7t7.com &middot; Touch-Friendly Lite HUD</a></li>
             <li><a href="https://radio.tr7n7t7.com/live.mp3" target="_blank" rel="noopener noreferrer">radio.tr7n7t7.com &middot; Siren 24/7 Radio</a></li>
@@ -503,7 +503,7 @@ fn render_home_page() -> String {
             <div class="hero-cta">
               <a class="btn btn-primary" href="/kuroshio-office">Kuroshio Office App</a>
               <a class="btn btn-secondary" href="/kuroshio-os">Kuroshio OS &amp; Install</a>
-              <a class="btn btn-ghost" href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">Join Alpha Discord</a>
+              <a class="btn btn-ghost" href="https://discord.gg/xEbHMdB3mD" target="_blank" rel="noopener noreferrer">Join Alpha Discord</a>
             </div>
           </div>
           <div class="dive-hero-art ocean-art" aria-hidden="true"></div>
@@ -645,7 +645,7 @@ fn render_home_page() -> String {
               <h3>Step 3 &middot; Join the Alpha Discord</h3>
               <p>Coordinate field tests, receive automated Team 7 release digests in <code>#daily-updates</code>, and get granted the <code>@Alpha Tester</code> role for <code>#alpha-internal</code>.</p>
               <p style="margin-top: 1.1rem;">
-                <a class="btn btn-primary" href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">Join tr7n7t7 Alpha Discord</a>
+                <a class="btn btn-primary" href="https://discord.gg/xEbHMdB3mD" target="_blank" rel="noopener noreferrer">Join tr7n7t7 Alpha Discord</a>
               </p>
             </article>
           </div>
@@ -696,7 +696,7 @@ fn render_office_page() -> String {
             <div class="hero-cta">
               <a class="btn btn-primary" href="https://lite.tr7n7t7.com/" target="_blank" rel="noopener noreferrer">Launch Touch Office HUD</a>
               <a class="btn btn-secondary" href="https://play.tr7n7t7.com/" target="_blank" rel="noopener noreferrer">Open 3D Fortress &amp; WebXR</a>
-              <a class="btn btn-ghost" href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">Alpha Discord</a>
+              <a class="btn btn-ghost" href="https://discord.gg/xEbHMdB3mD" target="_blank" rel="noopener noreferrer">Alpha Discord</a>
             </div>
           </div>
           <aside class="card">
@@ -765,7 +765,7 @@ fn render_office_page() -> String {
               <h3>Option C &middot; Native Android ARM64 Build</h3>
               <p>For low-level NDK sensor &amp; OpenXR access on ARM64 Galaxy devices:</p>
               <p><code>rustup target add aarch64-linux-android &amp;&amp; cargo ndk -t arm64-v8a build --release -p lemuria_engine</code></p>
-              <p class="muted">Join <a href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">#beta-testflight on Alpha Discord</a> for signed APK test builds.</p>
+              <p class="muted">Join <a href="https://discord.gg/xEbHMdB3mD" target="_blank" rel="noopener noreferrer">#beta-testflight on Alpha Discord</a> for signed APK test builds.</p>
             </article>
           </div>
         </div>
@@ -792,7 +792,7 @@ fn render_os_page() -> String {
             <div class="hero-cta">
               <a class="btn btn-primary" href="#pi-install">Screen Pi Install Guide</a>
               <a class="btn btn-secondary" href="#globe-partition">Nautilus Partition Sizing</a>
-              <a class="btn btn-ghost" href="https://discord.gg/49neTkhnA2" target="_blank" rel="noopener noreferrer">Join Alpha Discord</a>
+              <a class="btn btn-ghost" href="https://discord.gg/xEbHMdB3mD" target="_blank" rel="noopener noreferrer">Join Alpha Discord</a>
             </div>
           </div>
           <aside class="card">
@@ -1828,7 +1828,7 @@ mod tests {
         assert!(office_html.contains("Herdr"));
         assert!(office_html.contains("Gigpet Butler"));
         assert!(office_html.contains("LocationDisclosurePolicy"));
-        assert!(office_html.contains("https://discord.gg/49neTkhnA2"));
+        assert!(office_html.contains("https://discord.gg/xEbHMdB3mD"));
 
         let os_html = std::str::from_utf8(&assets
             .iter()
@@ -1837,6 +1837,6 @@ mod tests {
             .contents).unwrap();
         assert!(os_html.contains("Continuity Layer"));
         assert!(os_html.contains("NAUTDEM1"));
-        assert!(os_html.contains("https://discord.gg/49neTkhnA2"));
+        assert!(os_html.contains("https://discord.gg/xEbHMdB3mD"));
     }
 }
