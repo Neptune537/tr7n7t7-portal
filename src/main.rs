@@ -9,6 +9,7 @@ use std::process;
 
 const SITE_FILES: &[&str] = &[
     "index.html",
+    "portal.html",
     "kuroshio-office.html",
     "kuroshio-os.html",
     "verify-node.html",
@@ -45,6 +46,13 @@ fn main() {
                 cmd_verify(&PathBuf::from(&args[2]))
             }
         }
+        "stage-dir" => {
+            if args.len() < 4 {
+                Err("Missing <input_dir> <staging_dir> arguments for `stage-dir`.".to_string())
+            } else {
+                cmd_stage_dir(&PathBuf::from(&args[2]), &PathBuf::from(&args[3]))
+            }
+        }
         "serve" => {
             if args.len() < 3 {
                 Err("Missing <dist_dir> argument for `serve`.".to_string())
@@ -67,7 +75,7 @@ fn main() {
 
 fn print_usage() {
     eprintln!(
-        "Usage:\n  tr7n7t7_site build <dist_dir> [staging_dir]\n  tr7n7t7_site verify <dist_dir>\n  tr7n7t7_site serve <dist_dir> [bind_addr]"
+        "Usage:\n  tr7n7t7_site build <dist_dir> [staging_dir]\n  tr7n7t7_site verify <dist_dir>\n  tr7n7t7_site stage-dir <input_dir> <staging_dir>\n  tr7n7t7_site serve <dist_dir> [bind_addr]"
     );
 }
 
@@ -94,6 +102,13 @@ fn generate_all_assets() -> Vec<GeneratedAsset> {
             ext_no_dot: "html",
             include_in_pages_assets: true,
             contents: render_home_page().into_bytes().into(),
+        },
+        GeneratedAsset {
+            rel_path: "portal.html",
+            mime_type: "text/html; charset=utf-8",
+            ext_no_dot: "html",
+            include_in_pages_assets: true,
+            contents: Cow::Borrowed(include_bytes!("../assets/portal.html")),
         },
         GeneratedAsset {
             rel_path: "kuroshio-office.html",
@@ -168,6 +183,147 @@ fn generate_all_assets() -> Vec<GeneratedAsset> {
     ]
 }
 
+fn pages_asset_key(b64: &str, ext_no_dot: &str) -> String {
+    let mut key_input = String::with_capacity(b64.len() + ext_no_dot.len());
+    key_input.push_str(b64);
+    key_input.push_str(ext_no_dot);
+    sha256_hex(key_input.as_bytes())[..32].to_string()
+}
+
+fn mime_type_for_ext(ext_no_dot: &str) -> &'static str {
+    match ext_no_dot {
+        "html" => "text/html; charset=utf-8",
+        "js" | "mjs" | "cjs" => "application/javascript; charset=utf-8",
+        "json" => "application/json; charset=utf-8",
+        "webmanifest" => "application/manifest+json; charset=utf-8",
+        "css" => "text/css; charset=utf-8",
+        "txt" => "text/plain; charset=utf-8",
+        "webp" => "image/webp",
+        "png" => "image/png",
+        "svg" => "image/svg+xml",
+        "wasm" => "application/wasm",
+        _ => "application/octet-stream",
+    }
+}
+
+fn write_pages_staging_bundle(
+    stage: &Path,
+    upload_entries: &[(String, String, &str)],
+    hashes: &[String],
+    manifest_entries: &BTreeMap<String, String>,
+) -> Result<(), String> {
+    fs::create_dir_all(stage)
+        .map_err(|e| format!("Failed creating staging dir {}: {e}", stage.display()))?;
+
+    let mut payload_json = String::from("[\n");
+    for (idx, (key, b64, ctype)) in upload_entries.iter().enumerate() {
+        if idx > 0 {
+            payload_json.push_str(",\n");
+        }
+        payload_json.push_str(&format!(
+            "  {{\"base64\":true,\"key\":\"{}\",\"metadata\":{{\"contentType\":\"{}\"}},\"value\":\"{}\"}}",
+            json_escape(key),
+            json_escape(ctype),
+            json_escape(b64)
+        ));
+    }
+    payload_json.push_str("\n]\n");
+    fs::write(stage.join("pages_upload_payload.json"), payload_json)
+        .map_err(|e| format!("Failed writing pages_upload_payload.json: {e}"))?;
+
+    let mut hashes_json = String::from("{\"hashes\":[");
+    for (idx, key) in hashes.iter().enumerate() {
+        if idx > 0 {
+            hashes_json.push(',');
+        }
+        hashes_json.push_str(&format!("\"{}\"", json_escape(key)));
+    }
+    hashes_json.push_str("]}\n");
+    fs::write(stage.join("pages_upsert_hashes.json"), hashes_json)
+        .map_err(|e| format!("Failed writing pages_upsert_hashes.json: {e}"))?;
+
+    let mut manifest_json = String::from("{");
+    for (idx, (path_key, hash_val)) in manifest_entries.iter().enumerate() {
+        if idx > 0 {
+            manifest_json.push(',');
+        }
+        manifest_json.push_str(&format!(
+            "\"{}\":\"{}\"",
+            json_escape(path_key),
+            json_escape(hash_val)
+        ));
+    }
+    manifest_json.push_str("}\n");
+    fs::write(stage.join("pages_manifest.json"), manifest_json)
+        .map_err(|e| format!("Failed writing pages_manifest.json: {e}"))?;
+
+    Ok(())
+}
+
+fn collect_dir_files(
+    base: &Path,
+    dir: &Path,
+    out: &mut BTreeMap<String, Vec<u8>>,
+) -> Result<(), String> {
+    let entries = fs::read_dir(dir)
+        .map_err(|e| format!("Failed reading directory {}: {e}", dir.display()))?;
+    for entry in entries {
+        let entry = entry.map_err(|e| format!("Directory entry error in {}: {e}", dir.display()))?;
+        let path = entry.path();
+        let file_name = entry.file_name();
+        let name = file_name.to_string_lossy();
+        if name.starts_with('.') || name == "_headers" || name == "DIST_SHA256SUMS" {
+            continue;
+        }
+        if path.is_dir() {
+            collect_dir_files(base, &path, out)?;
+        } else if path.is_file() {
+            let rel = path
+                .strip_prefix(base)
+                .map_err(|e| format!("Failed stripping prefix {}: {e}", base.display()))?;
+            let rel_unix = rel.to_string_lossy().replace('\\', "/");
+            let bytes = fs::read(&path)
+                .map_err(|e| format!("Failed reading {}: {e}", path.display()))?;
+            out.insert(rel_unix, bytes);
+        }
+    }
+    Ok(())
+}
+
+fn cmd_stage_dir(input_dir: &Path, stage: &Path) -> Result<(), String> {
+    let mut files = BTreeMap::new();
+    collect_dir_files(input_dir, input_dir, &mut files)?;
+    if files.is_empty() {
+        return Err(format!("No uploadable assets found in {}", input_dir.display()));
+    }
+
+    let mut upload_entries = Vec::with_capacity(files.len());
+    let mut hashes = Vec::with_capacity(files.len());
+    let mut manifest_entries = BTreeMap::new();
+
+    for (rel_unix, raw) in &files {
+        let ext_no_dot = Path::new(rel_unix)
+            .extension()
+            .and_then(|s| s.to_str())
+            .unwrap_or("");
+        let ctype = mime_type_for_ext(ext_no_dot);
+        let b64 = base64_encode(raw);
+        let page_key = pages_asset_key(&b64, ext_no_dot);
+        hashes.push(page_key.clone());
+        manifest_entries.insert(format!("/{rel_unix}"), page_key.clone());
+        upload_entries.push((page_key, b64, ctype));
+    }
+
+    write_pages_staging_bundle(stage, &upload_entries, &hashes, &manifest_entries)?;
+    println!(
+        "Staged {} assets from {} into {}",
+        files.len(),
+        input_dir.display(),
+        stage.display()
+    );
+    Ok(())
+}
+
 fn cmd_build(dist_dir: &Path, staging_dir: Option<&Path>) -> Result<(), String> {
     fs::create_dir_all(dist_dir)
         .map_err(|e| format!("Failed creating {}: {e}", dist_dir.display()))?;
@@ -189,10 +345,7 @@ fn cmd_build(dist_dir: &Path, staging_dir: Option<&Path>) -> Result<(), String> 
 
         if asset.include_in_pages_assets {
             let b64 = base64_encode(raw);
-            let mut key_input = String::with_capacity(b64.len() + asset.ext_no_dot.len());
-            key_input.push_str(&b64);
-            key_input.push_str(asset.ext_no_dot);
-            let page_key = sha256_hex(key_input.as_bytes())[..32].to_string();
+            let page_key = pages_asset_key(&b64, asset.ext_no_dot);
 
             hashes.push(page_key.clone());
             manifest_entries.insert(format!("/{}", asset.rel_path), page_key.clone());
@@ -201,50 +354,7 @@ fn cmd_build(dist_dir: &Path, staging_dir: Option<&Path>) -> Result<(), String> 
     }
 
     if let Some(stage) = staging_dir {
-        fs::create_dir_all(stage)
-            .map_err(|e| format!("Failed creating staging dir {}: {e}", stage.display()))?;
-
-        let mut payload_json = String::from("[\n");
-        for (idx, (key, b64, ctype)) in upload_entries.iter().enumerate() {
-            if idx > 0 {
-                payload_json.push_str(",\n");
-            }
-            payload_json.push_str(&format!(
-                "  {{\"base64\":true,\"key\":\"{}\",\"metadata\":{{\"contentType\":\"{}\"}},\"value\":\"{}\"}}",
-                json_escape(key),
-                json_escape(ctype),
-                json_escape(b64)
-            ));
-        }
-        payload_json.push_str("\n]\n");
-        fs::write(stage.join("pages_upload_payload.json"), payload_json)
-            .map_err(|e| format!("Failed writing pages_upload_payload.json: {e}"))?;
-
-        let mut hashes_json = String::from("{\"hashes\":[");
-        for (idx, key) in hashes.iter().enumerate() {
-            if idx > 0 {
-                hashes_json.push(',');
-            }
-            hashes_json.push_str(&format!("\"{}\"", json_escape(key)));
-        }
-        hashes_json.push_str("]}\n");
-        fs::write(stage.join("pages_upsert_hashes.json"), hashes_json)
-            .map_err(|e| format!("Failed writing pages_upsert_hashes.json: {e}"))?;
-
-        let mut manifest_json = String::from("{");
-        for (idx, (path_key, hash_val)) in manifest_entries.iter().enumerate() {
-            if idx > 0 {
-                manifest_json.push(',');
-            }
-            manifest_json.push_str(&format!(
-                "\"{}\":\"{}\"",
-                json_escape(path_key),
-                json_escape(hash_val)
-            ));
-        }
-        manifest_json.push_str("}\n");
-        fs::write(stage.join("pages_manifest.json"), manifest_json)
-            .map_err(|e| format!("Failed writing pages_manifest.json: {e}"))?;
+        write_pages_staging_bundle(stage, &upload_entries, &hashes, &manifest_entries)?;
 
         fs::write(stage.join("DIST_SHA256SUMS"), sha_lines.join("\n") + "\n")
             .map_err(|e| format!("Failed writing DIST_SHA256SUMS: {e}"))?;
@@ -334,6 +444,7 @@ fn cmd_serve(dist_dir: &Path, bind_addr: &str) -> Result<(), String> {
 
         let mapped = match clean_path {
             "/" | "/index" | "/index.html" => "index.html",
+            "/portal" | "/portal/" | "/portal.html" => "portal.html",
             "/kuroshio-office" | "/kuroshio-office/" | "/kuroshio-office.html" => {
                 "kuroshio-office.html"
             }
@@ -376,7 +487,7 @@ fn cmd_serve(dist_dir: &Path, bind_addr: &str) -> Result<(), String> {
             let csp = if mapped == "verify-node.html" {
                 "default-src 'none'; script-src 'self' https://accounts.google.com/gsi/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/; connect-src https://auth.tr7n7t7.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; img-src 'self' data: https://accounts.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
             } else {
-                "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+                "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' https://radio.tr7n7t7.com; script-src 'none'; base-uri 'self'; frame-ancestors 'self'"
             };
             let hdr = format!(
                 "HTTP/1.1 200 OK\r\nContent-Type: {content_type}\r\nContent-Security-Policy: {csp}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
@@ -469,7 +580,7 @@ fn render_layout(
       <div class="container footer-grid">
         <div>
           <strong class="brand-name">tr7n7t7 &middot; Kuroshio Gyre</strong>
-          <p class="muted">Pure-Rust &amp; Goose sovereign planetary operating system, Kuroshio Office mobile/tablet companion, and HeavenlyBound 3D digital twin.</p>
+          <p class="muted">Pure-Rust &amp; Goose sovereign planetary operating system, Kuroshio Office mobile/tablet companion, and Reincarnated in a Different World 3D digital twin.</p>
           <p><a class="btn btn-secondary" href="https://discord.gg/xEbHMdB3mD" target="_blank" rel="noopener noreferrer">Join Alpha Discord</a></p>
         </div>
         <div class="footer-col">
@@ -485,7 +596,7 @@ fn render_layout(
           <h3>Network &amp; Community</h3>
           <ul>
             <li><a href="https://discord.gg/xEbHMdB3mD" target="_blank" rel="noopener noreferrer">discord.gg/49neTkhnA2 &middot; tr7n7t7 Alpha Discord</a></li>
-            <li><a href="https://play.tr7n7t7.com" target="_blank" rel="noopener noreferrer">play.tr7n7t7.com &middot; HeavenlyBound 3D &amp; WebXR</a></li>
+            <li><a href="https://play.tr7n7t7.com" target="_blank" rel="noopener noreferrer">play.tr7n7t7.com &middot; Reincarnated in a Different World 3D &amp; WebXR</a></li>
             <li><a href="https://lite.tr7n7t7.com" target="_blank" rel="noopener noreferrer">lite.tr7n7t7.com &middot; Touch-Friendly Lite HUD</a></li>
             <li><a href="https://radio.tr7n7t7.com/live.mp3" target="_blank" rel="noopener noreferrer">radio.tr7n7t7.com &middot; Siren 24/7 Radio</a></li>
             <li><a href="https://github.com/Neptune537" target="_blank" rel="noopener noreferrer">github.com/Neptune537 &middot; Source Repos</a></li>
@@ -522,6 +633,35 @@ fn render_home_page() -> String {
         </div>
       </section>
 
+      <section class="section section-alt" id="release-status" aria-labelledby="release-status-title">
+        <div class="container">
+          <div class="section-head">
+            <span class="badge badge-cyan">RELEASE STATUS &middot; DECEMBER 2026</span>
+            <h2 id="release-status-title">Field testing is open; production rollout is pending</h2>
+            <p class="muted">The portal and current services are available for alpha testing. The full production release remains on hold while the team verifies encrypted identity recovery, a measured standby restore, controlled failover and rollback, access boundaries, and the final release artifacts.</p>
+          </div>
+          <p class="muted">Availability of a service does not mean that its production recovery path has passed acceptance. Join the Alpha Discord for testing updates.</p>
+        </div>
+      </section>
+
+      <section class="section" id="siren-radio" aria-labelledby="siren-radio-title">
+        <div class="container">
+          <article class="card spotlight-card">
+            <div class="card-header">
+              <span class="badge badge-pink">24/7 SEVEN DAUGHTERS RANDOM SIREN RADIO</span>
+              <span class="mono-meta">Pure Rust &middot; 432&ndash;963 Hz &middot; Shuffle: ON</span>
+            </div>
+            <h2 id="siren-radio-title">Live Random-Shuffle Radio Stream</h2>
+            <p class="muted">Streaming 421+ tracks on continuous Fisher-Yates random rotation with zero JavaScript required.</p>
+            <audio controls preload="none" src="https://radio.tr7n7t7.com/live.mp3" style="width:100%;max-width:480px;margin-top:0.75rem;" aria-label="Seven Daughters 24/7 Random Siren Radio"></audio>
+            <div class="card-actions" style="margin-top:0.9rem;">
+              <a class="btn btn-primary" href="https://radio.tr7n7t7.com/" target="_blank" rel="noopener noreferrer">Open Radio Console &amp; Random Track Skip</a>
+              <a class="text-link" href="/portal">Open Command Hub Matrix &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section class="section" id="ecosystem" aria-labelledby="products-title">
         <div class="container">
           <div class="section-head">
@@ -553,7 +693,7 @@ fn render_home_page() -> String {
                 <span class="badge badge-cyan">TOUCH EDGE APPLIANCE &amp; DISTRO</span>
                 <span class="mono-meta">Pure Rust + Goose &middot; ARM64 / x86_64</span>
               </div>
-              <h3>Kuroshio OS &amp; HeavenlyBound</h3>
+              <h3>Kuroshio OS &amp; Reincarnated in a Different World</h3>
               <p>An immutable, touch-friendly pure-Rust &amp; Goose operating system for Raspberry Pi 4/5 and desktop Vulkan workstations, hosting the local Nautilus Earth twin and automated OTA pulls.</p>
               <ul class="feature-list">
                 <li><strong>Standalone Field Operation:</strong> Screen Pi runs <code>home_node</code>, <code>siren_radio</code>, touch Chromium/Vulkan kiosk, and <code>squeekboard</code> on-screen keyboard with zero workstation dependency.</li>
@@ -562,7 +702,7 @@ fn render_home_page() -> String {
               </ul>
               <div class="card-actions">
                 <a class="btn btn-secondary" href="/kuroshio-os">OS Architecture &amp; Disk Sizing</a>
-                <a class="text-link" href="https://play.tr7n7t7.com/" target="_blank" rel="noopener noreferrer">Launch HeavenlyBound 3D / WebXR &rarr;</a>
+                <a class="text-link" href="https://play.tr7n7t7.com/" target="_blank" rel="noopener noreferrer">Launch Reincarnated in a Different World &rarr;</a>
               </div>
             </article>
           </div>
@@ -689,7 +829,7 @@ fn render_home_page() -> String {
     "##;
 
     render_layout(
-        "tr7n7t7 · Kuroshio Office, Kuroshio OS & HeavenlyBound",
+        "tr7n7t7 · Kuroshio Office, Kuroshio OS & Reincarnated in a Different World",
         "Deploy Kuroshio Office on Samsung tablets and phones alongside a touch-friendly Kuroshio OS Raspberry Pi node with an offline Nautilus globe partition and live 1:1 weather clouds.",
         "/",
         ActiveNav::Home,
@@ -1636,13 +1776,13 @@ fn render_robots() -> String {
 
 fn render_manifest() -> String {
     r##"{
-  "name": "tr7n7t7 • HeavenlyBound & Kuroshio Console",
+  "name": "tr7n7t7 • Reincarnated in a Different World & Kuroshio Console",
   "short_name": "tr7n7t7",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b1015",
   "theme_color": "#5beaf2",
-  "description": "Play HeavenlyBound and explore the Kuroshio Console."
+  "description": "Play Reincarnated in a Different World and explore the Kuroshio Console."
 }
 "##
     .to_string()
@@ -1650,7 +1790,7 @@ fn render_manifest() -> String {
 
 fn render_headers() -> String {
     r##"/*
-  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'none'; base-uri 'self'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' https://radio.tr7n7t7.com; script-src 'none'; base-uri 'self'; frame-ancestors 'self'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
@@ -1850,5 +1990,34 @@ mod tests {
         assert!(os_html.contains("Continuity Layer"));
         assert!(os_html.contains("NAUTDEM1"));
         assert!(os_html.contains("https://discord.gg/xEbHMdB3mD"));
+    }
+
+    #[test]
+    fn stage_dir_packages_nested_assets_and_skips_headers_and_dotfiles() {
+        let base = env::temp_dir().join(format!("tr7n7t7_stage_test_{}", process::id()));
+        let in_dir = base.join("dist");
+        let stage_dir = base.join("stage");
+        let _ = fs::remove_dir_all(&base);
+        fs::create_dir_all(in_dir.join("app-icons")).unwrap();
+        fs::write(in_dir.join("_headers"), "/*\n  Cache-Control: no-cache\n").unwrap();
+        fs::write(in_dir.join(".hidden"), "skip").unwrap();
+        fs::write(in_dir.join("DIST_SHA256SUMS"), "skip").unwrap();
+        fs::write(in_dir.join("station-radio.js"), "console.log('ok');").unwrap();
+        fs::write(in_dir.join("app-icons/icon-192.png"), [0x89, 0x50, 0x4e, 0x47]).unwrap();
+
+        cmd_stage_dir(&in_dir, &stage_dir).unwrap();
+
+        let manifest = fs::read_to_string(stage_dir.join("pages_manifest.json")).unwrap();
+        assert!(manifest.contains("\"/station-radio.js\""));
+        assert!(manifest.contains("\"/app-icons/icon-192.png\""));
+        assert!(!manifest.contains("_headers"));
+        assert!(!manifest.contains(".hidden"));
+        assert!(!manifest.contains("DIST_SHA256SUMS"));
+
+        let payload = fs::read_to_string(stage_dir.join("pages_upload_payload.json")).unwrap();
+        assert!(payload.contains("application/javascript; charset=utf-8"));
+        assert!(payload.contains("image/png"));
+
+        let _ = fs::remove_dir_all(&base);
     }
 }

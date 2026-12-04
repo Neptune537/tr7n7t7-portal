@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sovereign Command Portal · tr7n7t7</title>
+  <meta name="description" content="Unified Sovereign Portal: Remote Compute, Reincarnated in a Different World, Herdr Spatial Office, 24/7 Siren Radio, and Nautilus Earth.">
+  <meta name="theme-color" content="#0b1015">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin: 40px 0;
+    }
+    .portal-card {
+      background: #0f171d;
+      border: 1px solid #1e2c35;
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .portal-card:hover {
+      transform: translateY(-4px);
+      border-color: #5beaf2;
+    }
+    .portal-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+    .portal-title {
+      font-size: 1.3rem;
+      color: #9cf8ff;
+      margin-bottom: 8px;
+    }
+    .portal-desc {
+      color: #9fb2bc;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+    .portal-btn {
+      display: inline-block;
+      text-align: center;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      background: #14222a;
+      color: #5beaf2;
+      border: 1px solid #233b47;
+      transition: background 0.2s, color 0.2s;
+    }
+    .portal-btn:hover {
+      background: #5beaf2;
+      color: #0b1015;
+    }
+    .portal-btn-primary {
+      background: #5beaf2;
+      color: #0b1015;
+    }
+    .portal-btn-primary:hover {
+      background: #9cf8ff;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #163328;
+      color: #4ade80;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="/">
+          <svg class="brand-mark" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="8" fill="#0e171b" stroke="#5beaf2" stroke-width="2"/>
+            <path d="M9 18c4.5-6.5 13.5-6.5 18 0-4.5 6.5-13.5 6.5-18 0z" fill="none" stroke="#5beaf2" stroke-width="2"/>
+            <circle cx="18" cy="18" r="3.4" fill="#ff82dc"/>
+          </svg>
+          <span>
+            <strong class="brand-name">tr7n7t7</strong>
+            <small class="brand-sub">Sovereign Portal</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a class="nav-link" href="/">Overview</a>
+          <a class="nav-link is-active" href="/portal.html">Hub Matrix</a>
+          <a class="nav-link" href="/kuroshio-office.html">Office</a>
+          <a class="nav-link" href="/kuroshio-os.html">OS</a>
+        </nav>
+        <div class="topbar-actions">
+          <span class="status-badge">Cluster Online ●</span>
+          <a class="pill-link" href="/verify-node.html">Verify Identity</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="container" style="padding-top: 40px; padding-bottom: 60px;">
+      <div style="text-align: center; max-width: 700px; margin: 0 auto 40px;">
+        <span class="status-badge">SOVEREIGN AIR-GAP CLUSTER</span>
+        <h1 style="color: #9cf8ff; margin-top: 8px; font-size: 2.2rem;">Command &amp; Control Hub</h1>
+        <p style="color: #9fb2bc; font-size: 1.1rem;">Access remote compute, spatial office, 3D simulation, and 24/7 Siren Radio from any browser with zero installation.</p>
+      </div>
+
+      <div class="portal-grid">
+        <!-- 1. Remote Compute -->
+        <div class="portal-card">
+          <div>
+            <div class="portal-icon">🖥️</div>
+            <h2 class="portal-title">Remote Compute</h2>
+            <p class="portal-desc">Browser-native WebRTC desktop stream. Control your Raspberry Pi or laptop directly from any web browser tab with pure-Rust Linux uinput injection.</p>
+          </div>
+          <a class="portal-btn portal-btn-primary" href="http://10.0.0.60:8901" target="_blank">Launch Remote Desktop</a>
+        </div>
+
+        <!-- 2. Game Arena -->
+        <div class="portal-card">
+          <div>
+            <div class="portal-icon">🎮</div>
+            <h2 class="portal-title">Reincarnated in a Different World</h2>
+            <p class="portal-desc">Flagship 3D tactical world model powered by the Lemuria pure-Rust Bevy engine, Rapier3D physics, and Nautilus planetary ECEF terrain.</p>
+          </div>
+          <a class="portal-btn" href="https://play.tr7n7t7.com" target="_blank">Enter Game Arena</a>
+        </div>
+
+        <!-- 3. Herdr 3D Office -->
+        <div class="portal-card">
+          <div>
+            <div class="portal-icon">🏢</div>
+            <h2 class="portal-title">3D Spatial Office</h2>
+            <p class="portal-desc">Collaborative executive office with Team 7 agents (Triton, Sebastian, Ursula). Real-time Tokio M:N runtime, blackboard WAL, and 2-of-3 quorum governance.</p>
+          </div>
+          <a class="portal-btn" href="http://10.0.0.60:8899/office" target="_blank">Enter Herdr Office</a>
+        </div>
+
+        <!-- 4. Theater & Radio -->
+        <div class="portal-card">
+          <div>
+            <div class="portal-icon">📻</div>
+            <h2 class="portal-title">Theater &amp; Siren Radio (Random Shuffle)</h2>
+            <p class="portal-desc">24/7 Siren Frequency Theater Radio (432Hz base, Random Shuffle ON) hosted by The Seven Daughters, synced with Cinema Media (:8085).</p>
+            <audio controls preload="none" src="https://radio.tr7n7t7.com/live.mp3" style="width:100%;margin:12px 0;" aria-label="Seven Daughters 24/7 Random Siren Radio"></audio>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="portal-btn portal-btn-primary" style="flex:1;" href="https://radio.tr7n7t7.com/" target="_blank" rel="noopener noreferrer">Web Console &amp; Random Skip</a>
+            <a class="portal-btn" style="flex:1;" href="https://radio.tr7n7t7.com/live.mp3" target="_blank" rel="noopener noreferrer">24/7 Random Rotation &bull; 432Hz</a>
+          </div>
+        </div>
+
+        <!-- 5. Nautilus Earth -->
+        <div class="portal-card">
+          <div>
+            <div class="portal-icon">🛰️</div>
+            <h2 class="portal-title">Nautilus Earth Twin</h2>
+            <p class="portal-desc">64-bit WGS84 ECEF planetary digital twin. Real-time aviation ADS-B, maritime AIS, satellite orbits, and dynamic RSS news anchors with Zero-Knowledge fog-of-war privacy.</p>
+          </div>
+          <a class="portal-btn" href="https://lite.tr7n7t7.com" target="_blank">Open Planetary Twin</a>
+        </div>
+
+        <!-- 6. Cluster Key Vault -->
+        <div class="portal-card">
+          <div>
+            <div class="portal-icon">🗄️</div>
+            <h2 class="portal-title">Cluster Key Vault</h2>
+            <p class="portal-desc">ChaCha20-Poly1305 encrypted credential vault. Stores Solana wallet seeds, Google FedCM identity tokens, and AI Revolver routing keys under 2-of-3 quorum.</p>
+          </div>
+          <a class="portal-btn" href="http://10.0.0.60:8081/api/vault/keys" target="_blank">Inspect Vault State</a>
+        </div>
+      </div>
+    </main>
+
+    <footer style="text-align: center; padding: 24px; border-top: 1px solid #1e2c35; color: #64748b; font-size: 0.85rem;">
+      tr7n7t7 &middot; Kuroshio Gyre, Atlantis &amp; Lemuria Sovereign Network &middot; Zero JavaScript / Zero Python Pure-Rust Runtime
+    </footer>
+  </div>
+</body>
+</html>
