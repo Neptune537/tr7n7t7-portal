@@ -11,6 +11,7 @@ const SITE_FILES: &[&str] = &[
     "index.html",
     "kuroshio-office.html",
     "kuroshio-os.html",
+    "download.html",
     "verify-node.html",
     "verify-node.js",
     "checkout.html",
@@ -76,6 +77,7 @@ enum ActiveNav {
     Home,
     Office,
     Os,
+    Download,
 }
 
 struct GeneratedAsset {
@@ -108,6 +110,13 @@ fn generate_all_assets() -> Vec<GeneratedAsset> {
             ext_no_dot: "html",
             include_in_pages_assets: true,
             contents: render_os_page().into_bytes().into(),
+        },
+        GeneratedAsset {
+            rel_path: "download.html",
+            mime_type: "text/html; charset=utf-8",
+            ext_no_dot: "html",
+            include_in_pages_assets: true,
+            contents: render_download_page().into_bytes().into(),
         },
         GeneratedAsset {
             rel_path: "verify-node.html",
@@ -279,7 +288,7 @@ fn cmd_verify(dist_dir: &Path) -> Result<(), String> {
         }
     }
 
-    for html_name in ["index.html", "kuroshio-office.html", "kuroshio-os.html"] {
+    for html_name in ["index.html", "kuroshio-office.html", "kuroshio-os.html", "download.html"] {
         let html = fs::read_to_string(dist_dir.join(html_name))
             .map_err(|e| format!("Cannot read {html_name}: {e}"))?;
         let lower = html.to_ascii_lowercase();
@@ -445,6 +454,7 @@ fn render_layout(
           <a class="{}" href="/kuroshio-os">Kuroshio OS</a>
           <a class="nav-link" href="/#architecture">Architecture</a>
           <a class="nav-link" href="/#install">Install</a>
+          <a class="nav-link" href="/download">Download</a>
           <a class="nav-link" href="/checkout">Checkout</a>
           <a class="nav-link" href="/verify-node">Club Invite</a>
           <a class="nav-link" href="https://discord.gg/xEbHMdB3mD" target="_blank" rel="noopener noreferrer">Alpha Discord</a>
@@ -790,6 +800,91 @@ fn render_office_page() -> String {
         "/kuroshio-office",
         ActiveNav::Office,
         body,
+    )
+}
+
+const ANDROID_APK_URL: &str = "https://github.com/Neptune537/tr7n7t7-portal/releases/download/android-0.1.0-build1/reincarnated-in-a-different-world-android.apk";
+const ANDROID_APK_FILE: &str = "reincarnated-in-a-different-world-android.apk";
+const ANDROID_APK_SHA256: &str = "68a870732face3f8279b33d1ab267e7d9d87817ba5d0fd7f4c1f1290c7eb4387";
+const ANDROID_APK_SIZE: &str = "52,053,245 bytes (49.6 MiB)";
+const ANDROID_CERT_SHA256: &str = "4b40ba8e5554789bb2ef53f815e1c9bd3f030432568eafc6c2149a69cce0ea0b";
+
+fn render_download_page() -> String {
+    let body = format!(
+        r##"
+      <section class="hero hero-subpage">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Android &middot; Sideload &middot; Handset &amp; Tablet</p>
+            <h1>Reincarnated in a Different World for Android</h1>
+            <p class="lead">Signed, sideloadable APK of the full game for ARM64 Android phones and tablets. This is a test build: it installs directly from this page and does not come from Google Play.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="{ANDROID_APK_URL}" rel="noopener noreferrer">Download Android APK</a>
+              <a class="btn btn-ghost" href="https://discord.gg/xEbHMdB3mD" target="_blank" rel="noopener noreferrer">Alpha Discord</a>
+            </div>
+          </div>
+          <aside class="card">
+            <h2>Build details</h2>
+            <dl class="spec-kv">
+              <div><dt>Package</dt><dd><code>com.kuroshio.reincarnated</code> &middot; version 0.1.0</dd></div>
+              <div><dt>Minimum Android</dt><dd>Android 9 (API 28)</dd></div>
+              <div><dt>Target SDK</dt><dd>Android 14 (API 34)</dd></div>
+              <div><dt>CPU / GPU</dt><dd>ARM64 (<code>arm64-v8a</code>) with Vulkan 1.0</dd></div>
+              <div><dt>Size</dt><dd>{ANDROID_APK_SIZE}</dd></div>
+              <div><dt>APK SHA-256</dt><dd><code>{ANDROID_APK_SHA256}</code></dd></div>
+              <div><dt>Signing certificate SHA-256</dt><dd><code>{ANDROID_CERT_SHA256}</code></dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="android-install">
+        <div class="container">
+          <div class="section-head">
+            <span class="badge badge-cyan">INSTALL FROM THIS SOURCE</span>
+            <h2>Install on a phone or tablet</h2>
+          </div>
+          <div class="grid-2">
+            <article class="card">
+              <h3>1. Allow installs from your browser</h3>
+              <ol class="feature-list">
+                <li>Download the APK in Chrome or Samsung Internet on the device.</li>
+                <li>When Android asks, open <strong>Settings</strong> and turn on <strong>Allow from this source</strong> for that browser. You can also find it under Settings &rarr; Apps &rarr; your browser &rarr; <strong>Install unknown apps</strong>.</li>
+                <li>On Samsung devices, switch off <strong>Auto Blocker</strong> (Settings &rarr; Security and privacy) while you install.</li>
+              </ol>
+            </article>
+            <article class="card">
+              <h3>2. Install and open</h3>
+              <ol class="feature-list">
+                <li>Open the downloaded file from the browser's download list or the Files app and tap <strong>Install</strong>.</li>
+                <li>If Play Protect warns about an unknown developer, choose <strong>Install anyway</strong>. The build is signed with the certificate listed above.</li>
+                <li>Tap <strong>Open</strong>. The first launch loads the bundled world assets.</li>
+              </ol>
+            </article>
+            <article class="card">
+              <h3>Check the download</h3>
+              <p>Compare the file's SHA-256 with the value above before you install. On a computer, run <code>sha256sum {ANDROID_APK_FILE}</code>. The download is served as <code>application/vnd.android.package-archive</code>.</p>
+            </article>
+            <article class="card">
+              <h3>Good to know</h3>
+              <ul class="feature-list">
+                <li>Handsets and tablets only. The Quest 3 build is separate and not published yet.</li>
+                <li>If you installed an earlier debug build of this game, uninstall it first. The signing key is different.</li>
+                <li>Updates are manual. Download the new APK from this page and install it over the old one.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    "##
+    );
+
+    render_layout(
+        "Download for Android • Reincarnated in a Different World",
+        "Signed sideloadable Android APK of Reincarnated in a Different World for ARM64 phones and tablets, with install steps and SHA-256 checksums.",
+        "/download",
+        ActiveNav::Download,
+        &body,
     )
 }
 
